@@ -1,0 +1,1178 @@
+{
+  "_help": [
+    "Шаблоны: {src} {srcdir} {stem} {ext} {exe} {dist} {tmp} {build} {icon} {proj} {arch} {goarch} {goos} {appdir} {appexe} + алиасы из \"tools\".",
+    "{flags} — флаги из \"flags\" (onefile/icon/noconsole/console); {extra} — доп. аргументы из окна.",
+    "Если ключа флага нет в \"flags\" — опция не поддерживается, программа пропустит её с заметкой.",
+    "toolchains перебираются по порядку: берётся первый, у которого найдены все tools.",
+    "hooks: wrapper, windres_icon, rc_icon, java, csproj, rust_link, py_entry."
+  ],
+  "langs": [
+    {
+      "name": "Python",
+      "exts": [
+        ".py"
+      ],
+      "toolchains": [
+        {
+          "id": "pyinstaller",
+          "tools": {
+            "pyi": [
+              "pyinstaller"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{pyi}",
+                "--noconfirm",
+                "--distpath",
+                "{dist}",
+                "--workpath",
+                "{build}",
+                "--specpath",
+                "{tmp}",
+                "--name",
+                "{stem}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "--onefile"
+            ],
+            "noconsole": [
+              "--noconsole"
+            ],
+            "icon": [
+              "--icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}",
+          "result_dir": "{appexe}",
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "name": "Python (GUI)",
+      "exts": [
+        ".pyw"
+      ],
+      "toolchains": [
+        {
+          "id": "pyinstaller",
+          "tools": {
+            "pyi": [
+              "pyinstaller"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{pyi}",
+                "--noconfirm",
+                "--distpath",
+                "{dist}",
+                "--workpath",
+                "{build}",
+                "--specpath",
+                "{tmp}",
+                "--name",
+                "{stem}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "--onefile"
+            ],
+            "noconsole": [
+              "--noconsole"
+            ],
+            "icon": [
+              "--icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}",
+          "result_dir": "{appexe}",
+          "hooks": [],
+          "force": [
+            "noconsole"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Batch / PowerShell / VBScript",
+      "exts": [
+        ".bat",
+        ".cmd",
+        ".ps1",
+        ".vbs"
+      ],
+      "toolchains": [
+        {
+          "id": "pyinstaller",
+          "tools": {
+            "pyi": [
+              "pyinstaller"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{pyi}",
+                "--noconfirm",
+                "--distpath",
+                "{dist}",
+                "--workpath",
+                "{build}",
+                "--specpath",
+                "{tmp}",
+                "--name",
+                "{stem}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "icon": [
+              "--icon",
+              "{icon}"
+            ],
+            "onefile": [
+              "--onefile"
+            ]
+          },
+          "result": "{exe}",
+          "result_dir": "{appexe}",
+          "hooks": [
+            "wrapper"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JavaScript / TypeScript",
+      "exts": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts"
+      ],
+      "hint": "Установите Bun (bun.sh) или Deno (deno.com).",
+      "toolchains": [
+        {
+          "id": "bun",
+          "tools": {
+            "bun": [
+              "bun"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{bun}",
+                "build",
+                "--compile",
+                "{src}",
+                "--outfile",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "--windows-hide-console"
+            ],
+            "icon": [
+              "--windows-icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}"
+        },
+        {
+          "id": "deno",
+          "tools": {
+            "deno": [
+              "deno"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{deno}",
+                "compile",
+                "--allow-all",
+                "--output",
+                "{exe}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "--no-terminal"
+            ],
+            "icon": [
+              "--icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}"
+        },
+        {
+          "id": "pkg",
+          "tools": {
+            "npx": [
+              "npx"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{npx}",
+                "--yes",
+                "@yao-pkg/pkg",
+                "{src}",
+                "--targets",
+                "node20-win-x64",
+                "--output",
+                "{exe}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": []
+          },
+          "result": "{exe}",
+          "only_ext": [
+            ".js",
+            ".cjs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "exts": [
+        ".c"
+      ],
+      "hint": "Установите MinGW-w64 (winlibs.com), LLVM или MSVC.",
+      "toolchains": [
+        {
+          "id": "gcc",
+          "tools": {
+            "cc": [
+              "gcc"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "{src}",
+                "-O2",
+                "-o",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-static"
+            ],
+            "noconsole": [
+              "-mwindows"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "windres_icon"
+          ]
+        },
+        {
+          "id": "clang",
+          "tools": {
+            "cc": [
+              "clang"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "{src}",
+                "-O2",
+                "-o",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-static"
+            ],
+            "noconsole": [
+              "-mwindows"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "windres_icon"
+          ]
+        },
+        {
+          "id": "cl",
+          "tools": {
+            "cc": [
+              "cl"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "/nologo",
+                "/O2",
+                "/Fe:{exe}",
+                "/Fo:{tmp_slash}",
+                "{extra}",
+                "{src}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "/MT"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ],
+            "noconsole": [
+              "/link",
+              "/SUBSYSTEM:WINDOWS",
+              "/ENTRY:mainCRTStartup"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "rc_icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C++",
+      "exts": [
+        ".cpp",
+        ".cc",
+        ".cxx"
+      ],
+      "hint": "Установите MinGW-w64 (winlibs.com), LLVM или MSVC.",
+      "toolchains": [
+        {
+          "id": "g++",
+          "tools": {
+            "cc": [
+              "g++"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "{src}",
+                "-O2",
+                "-o",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-static"
+            ],
+            "noconsole": [
+              "-mwindows"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "windres_icon"
+          ]
+        },
+        {
+          "id": "clang++",
+          "tools": {
+            "cc": [
+              "clang++"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "{src}",
+                "-O2",
+                "-o",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-static"
+            ],
+            "noconsole": [
+              "-mwindows"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "windres_icon"
+          ]
+        },
+        {
+          "id": "cl",
+          "tools": {
+            "cc": [
+              "cl"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cc}",
+                "/nologo",
+                "/O2",
+                "/EHsc",
+                "/Fe:{exe}",
+                "/Fo:{tmp_slash}",
+                "{extra}",
+                "{src}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "/MT"
+            ],
+            "icon": [
+              "{icon_obj}"
+            ],
+            "noconsole": [
+              "/link",
+              "/SUBSYSTEM:WINDOWS",
+              "/ENTRY:mainCRTStartup"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "rc_icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Go",
+      "exts": [
+        ".go"
+      ],
+      "toolchains": [
+        {
+          "id": "go",
+          "tools": {
+            "go": [
+              "go"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{go}",
+                "build",
+                "-ldflags",
+                "-s -w {flags}",
+                "-o",
+                "{exe}",
+                "{extra}",
+                "{src}"
+              ],
+              "env": {
+                "GOOS": "{goos}",
+                "GOARCH": "{goarch}",
+                "CGO_ENABLED": "0"
+              }
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "-H=windowsgui"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "Rust",
+      "exts": [
+        ".rs"
+      ],
+      "toolchains": [
+        {
+          "id": "rustc",
+          "tools": {
+            "rustc": [
+              "rustc"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{rustc}",
+                "-O",
+                "-o",
+                "{exe}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-C",
+              "target-feature=+crt-static"
+            ],
+            "noconsole": [
+              "-C",
+              "{rust_link}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "rust_link"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C#",
+      "exts": [
+        ".cs"
+      ],
+      "toolchains": [
+        {
+          "id": "dotnet",
+          "tools": {
+            "dotnet": [
+              "dotnet"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{dotnet}",
+                "publish",
+                "{csproj}",
+                "-c",
+                "Release",
+                "-r",
+                "win-{arch}",
+                "--self-contained",
+                "true",
+                "-o",
+                "{dist}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-p:PublishSingleFile=true",
+              "-p:IncludeNativeLibrariesForSelfExtract=true"
+            ],
+            "noconsole": [
+              "-p:OutputType=WinExe"
+            ],
+            "icon": [
+              "-p:ApplicationIcon={icon}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "csproj"
+          ]
+        },
+        {
+          "id": "csc",
+          "tools": {
+            "csc": [
+              "csc"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{csc}",
+                "/nologo",
+                "/out:{exe}",
+                "{flags}",
+                "{src}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "/target:winexe"
+            ],
+            "icon": [
+              "/win32icon:{icon}"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "Java",
+      "exts": [
+        ".java"
+      ],
+      "hint": "Нужен JDK 14+ (adoptium.net).",
+      "toolchains": [
+        {
+          "id": "jdk",
+          "tools": {
+            "javac": [
+              "javac"
+            ],
+            "jar": [
+              "jar"
+            ],
+            "jpackage": [
+              "jpackage"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{javac}",
+                "-encoding",
+                "UTF-8",
+                "-d",
+                "{classes}",
+                "{src}"
+              ]
+            },
+            {
+              "cmd": [
+                "{jar}",
+                "cfe",
+                "{jarfile}",
+                "{main_class}",
+                "-C",
+                "{classes}",
+                "."
+              ]
+            },
+            {
+              "cmd": [
+                "{jpackage}",
+                "--type",
+                "app-image",
+                "--name",
+                "{stem}",
+                "--input",
+                "{inp}",
+                "--main-jar",
+                "app.jar",
+                "--main-class",
+                "{main_class}",
+                "--dest",
+                "{dist}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [],
+            "console": [
+              "--win-console"
+            ],
+            "icon": [
+              "--icon",
+              "{icon}"
+            ]
+          },
+          "result": "{appexe}",
+          "hooks": [
+            "java"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dart",
+      "exts": [
+        ".dart"
+      ],
+      "toolchains": [
+        {
+          "id": "dart",
+          "tools": {
+            "dart": [
+              "dart"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{dart}",
+                "compile",
+                "exe",
+                "{src}",
+                "-o",
+                "{exe}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": []
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "Nim",
+      "exts": [
+        ".nim"
+      ],
+      "hint": "Установите Nim (nim-lang.org).",
+      "toolchains": [
+        {
+          "id": "nim",
+          "tools": {
+            "nim": [
+              "nim"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{nim}",
+                "c",
+                "-d:release",
+                "--opt:size",
+                "--nimcache:{build}",
+                "-o:{exe}",
+                "{flags}",
+                "{src}"
+              ],
+              "cwd": "{tmp}"
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "--passL:-static"
+            ],
+            "noconsole": [
+              "--app:gui"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "Zig",
+      "exts": [
+        ".zig"
+      ],
+      "toolchains": [
+        {
+          "id": "zig",
+          "tools": {
+            "zig": [
+              "zig"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{zig}",
+                "build-exe",
+                "{src}",
+                "-O",
+                "ReleaseSmall",
+                "-femit-bin={exe}",
+                "{flags}"
+              ],
+              "cwd": "{tmp}"
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "--subsystem",
+              "windows"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "Pascal",
+      "exts": [
+        ".pas",
+        ".pp",
+        ".lpr"
+      ],
+      "hint": "Установите Free Pascal (freepascal.org).",
+      "toolchains": [
+        {
+          "id": "fpc",
+          "tools": {
+            "fpc": [
+              "fpc"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{fpc}",
+                "-O2",
+                "-o{exe}",
+                "-FU{tmp}",
+                "{flags}",
+                "{src}"
+              ],
+              "cwd": "{tmp}"
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "-WG"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": "AutoHotkey",
+      "exts": [
+        ".ahk"
+      ],
+      "toolchains": [
+        {
+          "id": "ahk2exe",
+          "tools": {
+            "ahk": [
+              "ahk2exe"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{ahk}",
+                "/in",
+                "{src}",
+                "/out",
+                "{exe}",
+                "{flags}"
+              ]
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "icon": [
+              "/icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Rust (Cargo)",
+      "detect": [
+        "Cargo.toml"
+      ],
+      "toolchains": [
+        {
+          "id": "cargo",
+          "tools": {
+            "cargo": [
+              "cargo"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cargo}",
+                "rustc",
+                "--release",
+                "{extra}",
+                "--",
+                "{flags}"
+              ],
+              "cwd": "{proj}",
+              "env": {
+                "CARGO_TARGET_DIR": "{cargo_out}"
+              }
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-C",
+              "target-feature=+crt-static"
+            ],
+            "noconsole": [
+              "-C",
+              "{rust_link}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "rust_link"
+          ],
+          "collect": [
+            "{cargo_out}/release/{exeglob}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Go (модуль)",
+      "detect": [
+        "go.mod"
+      ],
+      "toolchains": [
+        {
+          "id": "go",
+          "tools": {
+            "go": [
+              "go"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{go}",
+                "build",
+                "-ldflags",
+                "-s -w {flags}",
+                "-o",
+                "{exe}",
+                "{extra}",
+                "."
+              ],
+              "cwd": "{proj}",
+              "env": {
+                "GOOS": "{goos}",
+                "GOARCH": "{goarch}",
+                "CGO_ENABLED": "0"
+              }
+            }
+          ],
+          "flags": {
+            "onefile": [],
+            "noconsole": [
+              "-H=windowsgui"
+            ]
+          },
+          "result": "{exe}"
+        }
+      ]
+    },
+    {
+      "name": ".NET (csproj)",
+      "detect": [
+        "*.csproj"
+      ],
+      "toolchains": [
+        {
+          "id": "dotnet",
+          "tools": {
+            "dotnet": [
+              "dotnet"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{dotnet}",
+                "publish",
+                "-c",
+                "Release",
+                "-r",
+                "win-{arch}",
+                "--self-contained",
+                "true",
+                "-o",
+                "{dist}",
+                "{flags}"
+              ],
+              "cwd": "{proj}"
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "-p:PublishSingleFile=true",
+              "-p:IncludeNativeLibrariesForSelfExtract=true"
+            ],
+            "noconsole": [
+              "-p:OutputType=WinExe"
+            ],
+            "icon": [
+              "-p:ApplicationIcon={icon}"
+            ]
+          },
+          "result": "{dist}/*.exe"
+        }
+      ]
+    },
+    {
+      "name": "CMake",
+      "detect": [
+        "CMakeLists.txt"
+      ],
+      "toolchains": [
+        {
+          "id": "cmake",
+          "tools": {
+            "cmake": [
+              "cmake"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{cmake}",
+                "-S",
+                "{proj}",
+                "-B",
+                "{build}",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY={dist}",
+                "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE={dist}",
+                "{extra}"
+              ]
+            },
+            {
+              "cmd": [
+                "{cmake}",
+                "--build",
+                "{build}",
+                "--config",
+                "Release"
+              ]
+            }
+          ],
+          "flags": {},
+          "result": "{dist}/{exeglob}"
+        }
+      ]
+    },
+    {
+      "name": "Python (проект)",
+      "detect": [
+        "main.py",
+        "app.py",
+        "__main__.py",
+        "src/main.py",
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "toolchains": [
+        {
+          "id": "pyinstaller",
+          "tools": {
+            "pyi": [
+              "pyinstaller"
+            ]
+          },
+          "steps": [
+            {
+              "cmd": [
+                "{pyi}",
+                "--noconfirm",
+                "--distpath",
+                "{dist}",
+                "--workpath",
+                "{build}",
+                "--specpath",
+                "{tmp}",
+                "--name",
+                "{stem}",
+                "--paths",
+                "{proj}",
+                "{flags}",
+                "{src}"
+              ],
+              "cwd": "{proj}"
+            }
+          ],
+          "flags": {
+            "onefile": [
+              "--onefile"
+            ],
+            "noconsole": [
+              "--noconsole"
+            ],
+            "icon": [
+              "--icon",
+              "{icon}"
+            ]
+          },
+          "result": "{exe}",
+          "hooks": [
+            "py_entry"
+          ],
+          "result_dir": "{appexe}"
+        }
+      ]
+    }
+  ]
+}
